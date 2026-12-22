@@ -2,34 +2,59 @@
 
 Aplicativo local para conferir tecnicamente projetos de móveis planejados e marcenaria.
 
-## Objetivo
+## O que já funciona nesta primeira versão
 
-O programa atua como um segundo conferente do projeto feito pelo próprio usuário. Ele não substitui o projetista nem cria o móvel automaticamente: analisa os dados geométricos e as regras técnicas disponíveis, aponta possíveis problemas e gera um relatório.
+- Interface desktop simples para Windows, feita com Tkinter.
+- Abertura de projetos no formato JSON, com medidas em milímetros.
+- Verificação inicial de colisões entre peças retangulares alinhadas aos eixos.
+- Identificação de IDs de peças duplicados.
+- Exportação de relatório HTML, que pode ser aberto no navegador e impresso como PDF.
 
-## Primeira etapa
+**Limite importante:** esta versão ainda não lê arquivos SketchUp (.skp), não verifica dobradiças, corrediças, abertura de portas/gavetas, ferragens, cotas de desenho ou regras completas de fabricação. Um resultado sem alertas não significa aprovação integral do móvel.
 
-A primeira versão será construída para Windows, com Python e interface leve. O núcleo de validação será independente do SketchUp para não exigir uma licença específica durante o desenvolvimento.
+## Como executar no Windows
 
-### Verificações previstas no MVP
+1. Instale Python 3.10 ou superior, marcando "Add Python to PATH" durante a instalação.
+2. Baixe o repositório pelo botão **Code > Download ZIP** e extraia a pasta.
+3. Dê dois cliques em `run_windows.bat`.
+4. Na janela do programa, clique em **Abrir projeto JSON** e selecione `examples/armario_exemplo.json`.
+5. O exemplo contém uma colisão proposital para demonstrar o funcionamento.
+6. Para gerar o relatório, clique em **Exportar relatório HTML**. Abra o arquivo no navegador e use **Imprimir > Salvar como PDF**.
 
-- dimensões gerais e dimensões das peças;
-- espessuras e medidas ausentes ou inconsistentes;
-- sobreposição e colisão entre componentes;
-- folgas e espaço de abertura de portas e gavetas, quando os dados necessários forem fornecidos;
-- identificação dos itens com problema;
-- relatório técnico com achados, gravidade e recomendações.
+O inicializador cria um ambiente Python local e instala o projeto. Não é necessário instalar SketchUp para testar esta etapa.
 
-## Entrada de projetos
+## Formato de entrada
 
-A integração direta com arquivos `.skp` e uma extensão Ruby para SketchUp ficam para uma etapa posterior. Primeiro serão definidos formatos de intercâmbio verificáveis, para que o avaliador possa ser testado sem depender da versão ou licença do SketchUp.
+Cada peça é representada por uma caixa retangular alinhada aos eixos X, Y e Z. Todas as medidas e coordenadas devem estar em milímetros.
 
-## Estrutura planejada
+```json
+{
+  "name": "Armário",
+  "units": "mm",
+  "parts": [
+    {
+      "id": "LATERAL-01",
+      "name": "Lateral esquerda",
+      "origin": {"x": 0, "y": 0, "z": 0},
+      "width": 18,
+      "depth": 550,
+      "height": 720,
+      "material": "MDF 18 mm"
+    }
+  ]
+}
+```
 
-- `src/avaliador/`: regras e motor de validação;
-- `tests/`: testes automatizados;
-- `docs/`: especificações e formatos de entrada;
-- `examples/`: projetos de exemplo para validar o funcionamento.
+- `origin`: canto inferior de referência da peça, em X, Y e Z.
+- `width`: dimensão no eixo X.
+- `depth`: dimensão no eixo Y.
+- `height`: dimensão no eixo Z.
 
-## Status
+## Desenvolvimento
 
-Em desenvolvimento. As verificações serão adicionadas e testadas progressivamente; nenhuma análise será apresentada como concluída antes de existir implementação e teste correspondentes.
+- `src/avaliador/`: motor de validação e interface.
+- `tests/`: testes automatizados.
+- `docs/`: especificações e plano.
+- `examples/`: projetos de exemplo.
+
+A integração direta com SketchUp e uma extensão Ruby ficam para uma etapa posterior. O núcleo está sendo mantido independente do SketchUp para não exigir licença durante o desenvolvimento.
