@@ -1,11 +1,40 @@
 """Interface desktop inicial usando apenas a biblioteca padrão do Python."""
 
+import os
+import sys
+from pathlib import Path
 import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
 from .checks import validate_project
 from .io import ProjectFormatError, load_project
 from .report import save_html_report
+
+
+def configure_tcl_environment() -> None:
+    """Locate Tcl/Tk data files in common Windows Python installation layouts."""
+    base = Path(sys.base_prefix)
+    roots = (base / "tcl", base / "lib", base / "Library")
+    tcl_candidates = ("tcl8.6", "tcl8.6.14", "tcl8.7")
+    tk_candidates = ("tk8.6", "tk8.6.14", "tk8.7")
+
+    for root in roots:
+        for folder in tcl_candidates:
+            candidate = root / folder
+            if (candidate / "init.tcl").is_file():
+                os.environ["TCL_LIBRARY"] = str(candidate)
+                break
+        if "TCL_LIBRARY" in os.environ:
+            break
+
+    for root in roots:
+        for folder in tk_candidates:
+            candidate = root / folder
+            if (candidate / "tk.tcl").is_file():
+                os.environ["TK_LIBRARY"] = str(candidate)
+                break
+        if "TK_LIBRARY" in os.environ:
+            break
 
 
 class EvaluatorApp:
@@ -140,6 +169,7 @@ class EvaluatorApp:
 
 
 def main() -> None:
+    configure_tcl_environment()
     root = tk.Tk()
     EvaluatorApp(root)
     root.mainloop()
