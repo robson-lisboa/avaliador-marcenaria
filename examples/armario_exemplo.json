@@ -25,8 +25,8 @@
       "name": "Prateleira de teste (posição propositalmente incorreta)",
       "origin": {"x": 10, "y": 100, "z": 350},
       "width": 580,
-      "depth": 18,
-      "height": 300,
+      "depth": 550,
+      "height": 18,
       "material": "MDF 18 mm"
     }
   ]
