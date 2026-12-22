@@ -1,0 +1,33 @@
+{
+  "name": "Armário de exemplo - teste de colisão",
+  "units": "mm",
+  "parts": [
+    {
+      "id": "LAT-ESQ",
+      "name": "Lateral esquerda",
+      "origin": {"x": 0, "y": 0, "z": 0},
+      "width": 18,
+      "depth": 550,
+      "height": 720,
+      "material": "MDF 18 mm"
+    },
+    {
+      "id": "LAT-DIR",
+      "name": "Lateral direita",
+      "origin": {"x": 582, "y": 0, "z": 0},
+      "width": 18,
+      "depth": 550,
+      "height": 720,
+      "material": "MDF 18 mm"
+    },
+    {
+      "id": "PRAT-01",
+      "name": "Prateleira de teste (posição propositalmente incorreta)",
+      "origin": {"x": 10, "y": 100, "z": 350},
+      "width": 580,
+      "depth": 18,
+      "height": 300,
+      "material": "MDF 18 mm"
+    }
+  ]
+}
